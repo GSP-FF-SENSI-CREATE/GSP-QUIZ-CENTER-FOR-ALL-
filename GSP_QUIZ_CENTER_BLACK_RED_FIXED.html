@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080817">
+<title>QUIZ KING | Ultimate Quiz</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --bg:#050505;
+  --panel:#151010;
+  --purple:#e50914;
+  --blue:#b00000;
+  --cyan:#ff3434;
+  --gold:#ff4b4b;
+  --white:#ffffff;
+  --muted:#c5aaaa;
+  --green:#20d99a;
+  --red:#ff526f;
+}
+
+body{
+  font-family:'Poppins','Hind',sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%,#39206c55,transparent 35%),
+    radial-gradient(circle at 90% 30%,#063f7750,transparent 35%),
+    var(--bg);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+button{
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.hidden{
+  display:none!important;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  padding:13px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:#09091bee;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #ffffff18;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:1px;
+  background:linear-gradient(90deg,#c084fc,#38bdf8,#fff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.logo span{
+  color:var(--gold);
+}
+
+.account{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+#userName{
+  font-size:12px;
+  color:var(--muted);
+  max-width:110px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.login-btn,.logout-btn{
+  border:0;
+  border-radius:10px;
+  padding:9px 13px;
+  color:white;
+  font-weight:700;
+  background:linear-gradient(120deg,#8b5cf6,#287cff);
+}
+
+.logout-btn{
+  background:#33334f;
+}
+
+.container{
+  width:min(1100px,92%);
+  margin:auto;
+}
+
+.hero{
+  text-align:center;
+  padding:45px 10px 30px;
+}
+
+.hero-tag{
+  display:inline-block;
+  padding:7px 15px;
+  border:1px solid #a855f755;
+  border-radius:30px;
+  background:#8b5cf622;
+  color:#d8b4fe;
+  font-size:12px;
+  margin-bottom:17px;
+}
+
+.hero h1{
+  font-size:clamp(35px,8vw,65px);
+  line-height:1.15;
+  font-weight:800;
+  background:linear-gradient(100deg,#fff,#bd8aff,#4dd9ff);
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow:0 0 35px #8b5cf655;
+}
+
+.hero p{
+  color:var(--muted);
+  margin-top:13px;
+  font-size:14px;
+}
+
+.section-title{
+  font-size:22px;
+  margin:25px 0 17px;
+}
+
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.category{
+  position:relative;
+  overflow:hidden;
+  min-height:145px;
+  padding:20px 12px;
+  border-radius:20px;
+  border:1px solid #ffffff20;
+  background:linear-gradient(145deg,#242044,#11152c);
+  color:white;
+  text-align:center;
+  box-shadow:0 12px 28px #0006,inset 0 1px 0 #ffffff18;
+  transition:.25s;
+}
+
+.category:hover{
+  transform:translateY(-6px) scale(1.02);
+  border-color:#a78bfa;
+  box-shadow:0 15px 35px #8b5cf633;
+}
+
+.category .emoji{
+  display:block;
+  font-size:37px;
+  margin-bottom:9px;
+}
+
+.category strong{
+  display:block;
+  font-size:15px;
+}
+
+.category small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+  font-size:11px;
+}
+
+.panel{
+  margin-top:24px;
+  padding:23px;
+  border-radius:22px;
+  border:1px solid #ffffff20;
+  background:linear-gradient(145deg,#191932ee,#10182bee);
+  box-shadow:0 15px 45px #0007,inset 0 1px 0 #ffffff12;
+}
+
+.panel h2{
+  font-size:21px;
+  margin-bottom:15px;
+}
+
+.level-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.level-btn{
+  border:1px solid #ffffff25;
+  background:#20203d;
+  color:white;
+  padding:14px 5px;
+  border-radius:13px;
+  font-weight:700;
+}
+
+.level-btn.active{
+  background:linear-gradient(120deg,#9333ea,#2563eb);
+  border-color:#c4b5fd;
+  box-shadow:0 0 20px #8b5cf655;
+}
+
+.primary-btn{
+  width:100%;
+  border:0;
+  padding:15px;
+  margin-top:17px;
+  border-radius:13px;
+  color:white;
+  font-size:16px;
+  font-weight:800;
+  background:linear-gradient(110deg,#9333ea,#2563eb,#0891b2);
+  box-shadow:0 8px 25px #7435d755;
+}
+
+.primary-btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+#selectionStatus,#statusMessage{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:12px;
+}
+
+.question-info{
+  display:flex;
+  justify-content:space-between;
+  color:var(--cyan);
+  font-size:13px;
+  gap:10px;
+}
+
+.progress-track{
+  height:8px;
+  background:#30304a;
+  border-radius:20px;
+  margin:16px 0;
+  overflow:hidden;
+}
+
+#progressBar{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#9333ea,#38bdf8);
+  transition:.3s;
+}
+
+#questionText{
+  font-size:19px;
+  line-height:1.6;
+  margin:20px 0;
+}
+
+.options{
+  display:grid;
+  gap:11px;
+}
+
+.option{
+  width:100%;
+  text-align:left;
+  padding:14px;
+  border:1px solid #ffffff20;
+  border-radius:13px;
+  background:#20203a;
+  color:white;
+  font-size:14px;
+  transition:.2s;
+}
+
+.option:disabled{
+  cursor:default;
+  opacity:1;
+}
+
+.option.correct{
+  border-color:var(--green);
+  background:#0d593e;
+}
+
+.option.wrong{
+  border-color:var(--red);
+  background:#641d35;
+}
+
+#answerStatus{
+    min-height:25px;
+  margin-top:15px;
+  font-size:14px;
+  font-weight:600;
+}
+
+#nextBtn{
+  margin-top:15px;
+}
+
+#nextBtn:disabled{
+  opacity:.4;
+}
+
+.result-score{
+  font-size:42px;
+  color:var(--gold);
+  font-weight:800;
+  text-align:center;
+  margin:15px;
+}
+
+#resultMessage{
+  text-align:center;
+  color:var(--muted);
+}
+
+.table-wrap{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:300px;
+}
+
+th,td{
+  padding:12px 9px;
+  text-align:left;
+  border-bottom:1px solid #ffffff16;
+  font-size:13px;
+}
+
+th{
+  color:var(--cyan);
+}
+
+tr.me{
+  background:#8b5cf622;
+  color:#d8b4fe;
+}
+
+#refreshBoardBtn{
+  padding:10px 15px;
+  border:1px solid #ffffff25;
+  border-radius:10px;
+  color:white;
+  background:#252544;
+  margin-bottom:12px;
+}
+
+#funZoneButton{
+  display:block;
+  width:100%;
+  padding:17px;
+  margin:22px 0;
+  border:0;
+  border-radius:16px;
+  color:white;
+  font-size:17px;
+  font-weight:800;
+  background:linear-gradient(110deg,#9333ea,#2563eb);
+  box-shadow:0 8px 25px #7435d755;
+}
+
+footer{
+  text-align:center;
+  padding:30px 10px;
+  color:#777795;
+  font-size:12px;
+}
+
+@media(max-width:650px){
+  .category-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:11px;
+  }
+
+  .category{
+    min-height:130px;
+    padding:15px 7px;
+  }
+
+  .panel{
+    padding:17px;
+  }
+
+  .hero{
+    padding-top:35px;
+  }
+
+  #userName{
+    display:none;
+  }
+}
+
+@media(max-width:360px){
+  .level-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* GSP BLACK + RED THEME */
+body{
+  background:
+    radial-gradient(circle at 15% 10%,#7a000033,transparent 38%),
+    radial-gradient(circle at 90% 35%,#42000055,transparent 40%),
+    #050505 !important;
+}
+header{background:#080808f2!important;border-bottom:1px solid #ff242455!important}
+.logo{background:linear-gradient(90deg,#ffffff,#ff2424,#9b0000)!important;-webkit-background-clip:text!important;color:transparent!important}
+.login-btn,.logout-btn,.primary-btn,.fun-btn{
+  background:linear-gradient(120deg,#8b0000,#f01824)!important;
+  box-shadow:0 8px 24px #ff000033!important;
+}
+.category{
+  background:linear-gradient(145deg,#240707,#101010)!important;
+  border:1px solid #ff343455!important;
+}
+.category:hover{border-color:#ff3434!important;box-shadow:0 15px 35px #ff000033!important}
+.panel{background:linear-gradient(145deg,#171010,#090909)!important;border:1px solid #ff303044!important}
+.hero h1{background:linear-gradient(90deg,#fff,#ff4b4b,#b00000)!important;-webkit-background-clip:text!important;color:transparent!important}
+.hero-tag{border-color:#ff333366!important;background:#240707!important;color:#ffbaba!important}
+.section-title{color:#fff!important}
+.level-btn.active,.option-btn.correct{border-color:#ff3b3b!important;background:#3a0909!important}
+#progressBar{background:linear-gradient(90deg,#8b0000,#ff3030)!important}
+table th{color:#ff6262!important}
+button:focus-visible{outline:3px solid #ff4b4b!important;outline-offset:3px}
+
+</style>
+
+<style id="quiz-king-3d-upgrade">
+:root{--glass:rgba(17,20,49,.68);--edge:rgba(170,155,255,.25);--glow:0 18px 55px rgba(81,65,190,.24)}
+html{scroll-behavior:smooth}
+body{background:#050611;isolation:isolate}
+#space3d{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:block}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(92,45,190,.18),transparent 48%),linear-gradient(180deg,rgba(5,6,17,.12),rgba(5,6,17,.68))}
+header{background:rgba(7,8,25,.68);border-bottom:1px solid rgba(176,153,255,.2);box-shadow:0 8px 35px rgba(0,0,0,.22)}
+.logo{text-shadow:0 0 24px rgba(140,100,255,.35)}
+.hero{position:relative;padding-top:62px;padding-bottom:38px;perspective:900px}
+.hero h1{filter:drop-shadow(0 0 24px rgba(122,95,255,.36));letter-spacing:-1.5px;transform:translateZ(30px)}
+.hero-tag{background:rgba(101,70,190,.2);border-color:rgba(173,144,255,.42);box-shadow:inset 0 1px rgba(255,255,255,.14),0 0 25px rgba(115,75,255,.12);backdrop-filter:blur(12px)}
+.category,.panel,.fz-wrap,.fz-card{background:linear-gradient(145deg,rgba(34,32,76,.78),rgba(12,19,44,.76));border:1px solid var(--edge);box-shadow:0 18px 38px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.category{transform-style:preserve-3d;will-change:transform;transition:transform .22s ease,border-color .22s,box-shadow .22s;min-height:155px}
+.category:before,.panel:before,.fz-card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.10),transparent 32%,transparent 70%,rgba(91,185,255,.08));opacity:.75}
+.category:hover{transform:translateY(-8px) rotateX(4deg) rotateY(-3deg);border-color:rgba(123,221,255,.68);box-shadow:0 25px 45px rgba(34,113,255,.18),0 0 25px rgba(157,94,255,.16),inset 0 1px rgba(255,255,255,.2)}
+.category .emoji{filter:drop-shadow(0 8px 9px rgba(0,0,0,.35));transform:translateZ(24px)}
+.category strong,.category small{transform:translateZ(14px)}
+.panel{position:relative;overflow:hidden;transform:translateZ(0);box-shadow:var(--glow),inset 0 1px rgba(255,255,255,.12)}
+.level-btn,.primary-btn,.login-btn,.logout-btn,#refreshBoardBtn,.fz-btn,#funZoneButton{position:relative;overflow:hidden;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.level-btn{box-shadow:0 7px 0 rgba(0,0,0,.22),0 12px 22px rgba(0,0,0,.2);border-color:rgba(255,255,255,.18)}
+.level-btn:active,.primary-btn:active,.login-btn:active,.logout-btn:active,.fz-btn:active,#funZoneButton:active{transform:translateY(3px) scale(.99)}
+.primary-btn,#funZoneButton{box-shadow:0 7px 0 rgba(30,25,90,.72),0 15px 30px rgba(99,65,220,.28),inset 0 1px rgba(255,255,255,.28)}
+.primary-btn:hover,#funZoneButton:hover{filter:brightness(1.12);box-shadow:0 8px 0 rgba(30,25,90,.72),0 20px 38px rgba(99,65,220,.4)}
+.option{background:linear-gradient(110deg,rgba(38,38,76,.92),rgba(20,32,61,.92));box-shadow:0 5px 0 rgba(0,0,0,.2);border-color:rgba(177,164,255,.2)}
+.option:not(:disabled):hover{transform:translateY(-2px);border-color:rgba(77,217,255,.6);box-shadow:0 9px 20px rgba(36,123,255,.16)}
+.option.correct,.option.wrong{box-shadow:0 0 22px rgba(32,217,154,.15)}
+.progress-track{background:rgba(255,255,255,.1);box-shadow:inset 0 2px 6px rgba(0,0,0,.4)}
+#progressBar{box-shadow:0 0 15px rgba(56,189,248,.6)}
+#leaderboardPanel{border-color:rgba(255,209,102,.22)}
+tbody tr{transition:background .2s,transform .2s}tbody tr:hover{background:rgba(130,100,255,.12);transform:translateX(3px)}
+.fz-wrap{box-shadow:0 25px 70px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.14)}
+.fz-card{position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}.fz-card:hover{transform:translateY(-5px) rotateX(3deg);border-color:rgba(91,220,255,.6);box-shadow:0 16px 28px rgba(50,95,255,.2)}
+.fz-emoji{filter:drop-shadow(0 7px 8px rgba(0,0,0,.35))}
+#fzTask{background:linear-gradient(145deg,rgba(31,35,76,.92),rgba(11,20,46,.94));box-shadow:inset 0 1px rgba(255,255,255,.1),0 12px 25px rgba(0,0,0,.2)}
+#fzTimer{text-shadow:0 0 25px rgba(94,231,255,.5)}
+#resultPanel .result-score{filter:drop-shadow(0 0 18px rgba(255,209,102,.35))}
+@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-tag{animation:floatSoft 5s ease-in-out infinite}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.category{animation:riseIn .65s both}
+.category:nth-child(2){animation-delay:.06s}.category:nth-child(3){animation-delay:.12s}.category:nth-child(4){animation-delay:.18s}.category:nth-child(5){animation-delay:.24s}
+:focus-visible{outline:2px solid #63e6ff;outline-offset:3px}
+@media(max-width:650px){.hero{padding-top:42px}.category{min-height:135px}.panel{backdrop-filter:blur(12px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
+</head>
+
+<body>
+<canvas id="space3d" aria-hidden="true"></canvas>
+
+
+<header>
+  <div class="logo">QUIZ <span>KING</span> 👑</div>
+
+  <div class="account">
+    <span id="userName">लॉगिन नहीं है</span>
+    <button class="login-btn" id="loginBtn">Google Login</button>
+    <button class="logout-btn hidden" id="logoutBtn">Logout</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-tag">⚡ THE ULTIMATE QUIZ EXPERIENCE</div>
+    <h1>QUIZ KING 👑</h1>
+    <p>खेलो • सीखो • अपना ज्ञान बढ़ाओ • Leaderboard में चमको</p>
+    <div id="statusMessage"></div>
+  </section>
+
+  <h2 class="section-title">🎯 अपनी Category चुनें</h2>
+
+  <section class="category-grid" id="categoryCards"></section>
+
+  <section class="panel hidden" id="levelPanel">
+    <h2 id="selectedCategoryTitle">Category</h2>
+    <p style="color:#aaa;font-size:13px;margin-bottom:15px">
+      अपना Difficulty Level चुनें
+    </p>
+
+    <div class="level-grid">
+      <button class="level-btn" data-level="easy">🟢 Easy</button>
+      <button class="level-btn" data-level="medium">🟡 Medium</button>
+      <button class="level-btn" data-level="hard">🔴 Hard</button>
+    </div>
+
+    <p id="selectionStatus">पहले Level चुनें।</p>
+    <button class="primary-btn" id="startBtn" disabled>🚀 START QUIZ</button>
+  </section>
+
+  <section class="panel hidden" id="quizPanel">
+    <div class="question-info">
+      <span id="questionCount">प्रश्न 1</span>
+      <span id="quizScore">अंक: 0</span>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressBar"></div>
+    </div>
+
+    <h2 id="questionText">Question</h2>
+    <div class="options" id="optionsBox"></div>
+    <div id="answerStatus"></div>
+    <button class="primary-btn" id="nextBtn" disabled>अगला प्रश्न</button>
+  </section>
+
+  <section class="panel hidden" id="resultPanel">
+    <h2 style="text-align:center">🏆 QUIZ RESULT</h2>
+    <div class="result-score" id="finalScore">0 / 0</div>
+    <p id="resultMessage"></p>
+    <button class="primary-btn" id="homeBtn">🏠 HOME</button>
+  </section>
+
+  <button id="funZoneButton">🎉 FUN CHALLENGE ZONE</button>
+
+  <section class="panel" id="leaderboardPanel">
+    <h2>🏆 Global Leaderboard</h2>
+    <button id="refreshBoardBtn">↻ Refresh</button>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Points</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody">
+          <tr><td colspan="3">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 QUIZ KING • Made for Quiz Lovers 👑
+</footer>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCF7BUNgVoHVjnt5wE3O6U5t0v_HbgoThU",
+  authDomain: "gsp-quiz-center.firebaseapp.com",
+  databaseURL: "https://gsp-quiz-center-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "gsp-quiz-center",
+  storageBucket: "gsp-quiz-center.firebasestorage.app",
+  messagingSenderId: "413243738031",
+  appId: "1:413243738031:web:d0ee576d4a09cb2a30515a",
+  measurementId: "G-3G6MNSLQWP"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.database();
+const provider = new firebase.auth.GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+
+let currentUser = null;
+let selectedCategory = "";
+let selectedLevel = "";
+let quizQuestions = [];
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+let savingScore = false;
+
+const $ = id => document.getElementById(id);
+
+function showStatus(message, isError=false) {
+  $("statusMessage").textContent = message;
+  $("statusMessage").style.color = isError ? "#ff7188" : "#39e5ff";
+}
+
+function shuffleArray(array) {
+  return [...array].sort(() => Math.random() - 0.5);
+}
+
+function Q(question, answer, wrongOptions) {
+  return {
+    question,
+    answer,
+    options: shuffleArray([answer, ...wrongOptions])
+  };
+}
+
+const categories = [
+  {id:"gk",name:"सामान्य ज्ञान",emoji:"🧠",detail:"ज्ञान और जानकारी"},
+  {id:"freefire",name:"फ्री फायर",emoji:"🎮",detail:"गेमिंग क्विज"},
+  {id:"freefireindia",name:"फ्री फायर इंडिया",emoji:"🇮🇳",detail:"भारत विशेष क्विज"},
+  {id:"cricket",name:"क्रिकेट",emoji:"🏏",detail:"क्रिकेट की दुनिया"},
+  {id:"bts",name:"बीटीएस",emoji:"🎵",detail:"के-पॉप क्विज"}
+];
+
+const questionBank = {
+  gk:{
+easy:[
+Q("भारत की राजधानी क्या है?","नई दिल्ली",["मुंबई","लखनऊ","जयपुर"]),
+Q("भारत का राष्ट्रीय पशु कौन है?","बाघ",["शेर","हाथी","घोड़ा"]),
+Q("भारत का राष्ट्रीय पक्षी कौन है?","मोर",["कबूतर","तोता","हंस"]),
+Q("सूर्य किस दिशा से निकलता है?","पूर्व",["पश्चिम","उत्तर","दक्षिण"]),
+Q("एक सप्ताह में कितने दिन होते हैं?","7",["5","6","8"]),
+Q("भारत का राष्ट्रीय फूल कौन सा है?","कमल",["गुलाब","सूरजमुखी","चमेली"]),
+Q("पृथ्वी का प्राकृतिक उपग्रह कौन है?","चंद्रमा",["मंगल","सूर्य","शुक्र"]),
+Q("ताजमहल कहाँ स्थित है?","आगरा",["दिल्ली","लखनऊ","जयपुर"]),
+Q("भारत का राष्ट्रीय फल कौन सा है?","आम",["सेब","केला","अंगूर"]),
+Q("एक वर्ष में कितने महीने होते हैं?","12",["10","11","13"])
+],
+medium:[
+Q("भारत का संविधान कब लागू हुआ?","26 जनवरी 1950",["15 अगस्त 1947","26 नवंबर 1949","2 अक्टूबर 1950"]),
+Q("क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन सा है?","राजस्थान",["उत्तर प्रदेश","मध्य प्रदेश","महाराष्ट्र"]),
+Q("भारत की सबसे लंबी नदी कौन सी है?","गंगा",["यमुना","गोदावरी","नर्मदा"]),
+Q("भारत के प्रथम राष्ट्रपति कौन थे?","डॉ. राजेंद्र प्रसाद",["डॉ. सर्वपल्ली राधाकृष्णन","जवाहरलाल नेहरू","डॉ. जाकिर हुसैन"]),
+Q("कंप्यूटर का जनक किसे कहा जाता है?","चार्ल्स बैबेज",["एलन ट्यूरिंग","बिल गेट्स","टिम बर्नर्स-ली"]),
+Q("विश्व पर्यावरण दिवस कब मनाया जाता है?","5 जून",["22 अप्रैल","16 सितंबर","1 दिसंबर"]),
+Q("भारत का राष्ट्रीय जलीय जीव कौन है?","गंगा डॉल्फिन",["मगरमच्छ","कछुआ","नीली व्हेल"]),
+Q("ISRO का मुख्यालय कहाँ है?","बेंगलुरु",["मुंबई","चेन्नई","हैदराबाद"]),
+Q("भारत का सर्वोच्च नागरिक सम्मान कौन सा है?","भारत रत्न",["पद्मश्री","पद्म भूषण","परमवीर चक्र"]),
+Q("ओलंपिक खेल सामान्यतः कितने वर्ष के अंतराल पर होते हैं?","4 वर्ष",["2 वर्ष","3 वर्ष","5 वर्ष"])
+],
+hard:[
+Q("भारतीय संविधान की प्रारूप समिति के अध्यक्ष कौन थे?","डॉ. भीमराव आंबेडकर",["डॉ. राजेंद्र प्रसाद","जवाहरलाल नेहरू","सरदार पटेल"]),
+Q("भारत में हरित क्रांति के जनक किसे कहा जाता है?","एम. एस. स्वामीनाथन",["वर्गीज कुरियन","होमी भाभा","सी. वी. रमन"]),
+Q("भारत का पहला उपग्रह कौन सा था?","आर्यभट्ट",["रोहिणी","भास्कर","इनसैट-1A"]),
+Q("भारतीय रिजर्व बैंक की स्थापना किस वर्ष हुई?","1935",["1947","1950","1921"]),
+Q("भारत में योजना आयोग की स्थापना कब हुई?","1950",["1947","1952","1960"]),
+Q("सांची स्तूप किस राज्य में स्थित है?","मध्य प्रदेश",["उत्तर प्रदेश","बिहार","राजस्थान"]),
+Q("प्रकाश की गति लगभग कितनी है?","3 लाख किमी/सेकंड",["30 हजार किमी/सेकंड","3 हजार किमी/सेकंड","30 लाख किमी/सेकंड"]),
+Q("भारत का पहला परमाणु परीक्षण किस वर्ष हुआ?","1974",["1965","1980","1998"]),
+Q("भारतीय संविधान में मौलिक कर्तव्य किस संशोधन द्वारा जोड़े गए?","42वाँ संशोधन",["44वाँ संशोधन","52वाँ संशोधन","61वाँ संशोधन"]),
+Q("भारत का सबसे लंबा बाँध कौन सा है?","हीराकुंड बाँध",["भाखड़ा नांगल","टिहरी","सरदार सरोवर"])
+]
+},
+  freefire:{
+easy:[
+Q("Free Fire किस कंपनी का गेम है?","Garena",["Tencent","Krafton","Supercell"]),
+Q("Free Fire किस प्रकार का गेम है?","Battle Royale",["Racing","Puzzle","Sports"]),
+Q("मैच में खिलाड़ियों का मुख्य उद्देश्य क्या है?","अंत तक जीवित रहना",["सबसे पहले बाहर होना","केवल दौड़ना","मैप से बाहर जाना"]),
+Q("गेम में HP का मतलब क्या है?","Health Points",["High Power","Head Player","Hero Point"]),
+Q("गेम में Gloo Wall का उपयोग किसलिए होता है?","बचाव के लिए",["गाड़ी चलाने","उड़ने","स्कोर देखने"]),
+Q("Free Fire में खिलाड़ी किससे उतरते हैं?","हवाई जहाज",["नाव","ट्रेन","बस"]),
+Q("गेम में नक्शे को क्या कहते हैं?","Map",["Book","Card","Board"]),
+Q("गेम में टीम के साथी को क्या कहते हैं?","Teammate",["Enemy","Spectator","Bot"]),
+Q("गेम में जीतने पर क्या संदेश आता है?","BOOYAH!",["GAME OVER","TRY AGAIN","LOST"]),
+Q("Free Fire में डायमंड किस प्रकार की चीज है?","इन-गेम करेंसी",["मैप","हथियार","वाहन"])
+],
+medium:[
+Q("Free Fire किस वर्ष लॉन्च हुआ था?","2017",["2015","2018","2020"]),
+Q("Free Fire को किस कंपनी ने विकसित किया?","111 Dots Studio",["Epic Games","Valve","Mojang"]),
+Q("गेम में BR का पूरा नाम क्या है?","Battle Royale",["Battle Racing","Best Rank","Bullet Rush"]),
+Q("गेम में EP का पूरा नाम क्या है?","Energy Points",["Extra Power","Enemy Points","Elite Player"]),
+Q("कौन सा मोड टीम आधारित मुकाबले के लिए प्रसिद्ध है?","Clash Squad",["Training","Craftland","Lone Wolf"]),
+Q("गेम में सुरक्षित क्षेत्र को क्या कहते हैं?","Safe Zone",["Red Zone","Dark Zone","Danger Room"]),
+Q("गेम में कौन सा उपकरण दूर से देखने में मदद करता है?","Scope",["Gloo Wall","Medkit","Grenade"]),
+Q("गेम में खिलाड़ी की रैंक किससे जुड़ी होती है?","Ranked Matches",["Profile Picture","Chat","Settings"]),
+Q("गेम में Character Skill का उद्देश्य क्या है?","विशेष क्षमता देना",["मैप बदलना","नाम हटाना","ग्राफिक्स बंद करना"]),
+Q("Free Fire का लोकप्रिय बैटल रॉयल मैप कौन सा है?","Bermuda",["Erangel","Miramar","Sanhok"])
+],
+hard:[
+Q("Free Fire MAX का बेहतर अनुभव मुख्यतः किससे जुड़ा है?","बेहतर ग्राफिक्स और इफेक्ट्स",["केवल नया मैप","केवल चैट","केवल नाम बदलना"]),
+Q("Free Fire में Booyah Pass किससे जुड़ा है?","सीजनल रिवॉर्ड सिस्टम",["नेटवर्क सेटिंग","मैप एडिटर","फ्रेंड लिस्ट"]),
+Q("Free Fire में Guild का अर्थ क्या है?","खिलाड़ियों का समूह",["एक हथियार","एक मैप","एक वाहन"]),
+Q("Free Fire में Custom Room का उपयोग किसलिए होता है?","निजी मैच बनाने के लिए",["फोन चार्ज करने","इंटरनेट बदलने","गेम अपडेट करने"]),
+Q("Free Fire में Sensitivity सेटिंग किससे संबंधित है?","कैमरा और Aim नियंत्रण",["आवाज","भाषा","डाउनलोड"]),
+Q("Free Fire में Training Ground का मुख्य उद्देश्य क्या है?","अभ्यास करना",["रैंक बढ़ाना","डायमंड खरीदना","अकाउंट हटाना"]),
+Q("Free Fire में Revival Point किससे जुड़ा है?","टीममेट को वापस लाने की सुविधा",["मैप बदलना","स्किन बनाना","नाम बदलना"]),
+Q("Free Fire में Pet का उपयोग किसलिए होता है?","विशेष सहायक क्षमता के लिए",["फोन चलाने","मैच रोकने","मैप हटाने"]),
+Q("Free Fire में Kill का सामान्य अर्थ क्या है?","विरोधी खिलाड़ी को मैच से बाहर करना",["टीम बनाना","मैप खोलना","गेम अपडेट करना"]),
+Q("Free Fire में Emote का उपयोग किसलिए होता है?","भाव या डांस दिखाने के लिए",["हथियार सुधारने","HP बढ़ाने","मैप बदलने"])
+]
+},
+  freefireindia:{
+easy:[
+Q("Free Fire India किस देश के खिलाड़ियों के लिए बनाया गया है?","भारत",["नेपाल","ब्राजील","जापान"]),
+Q("Free Fire India की घोषणा किस वर्ष हुई थी?","2023",["2021","2022","2024"]),
+Q("Free Fire India की घोषणा किस कंपनी ने की थी?","Garena",["Krafton","Tencent","Supercell"]),
+Q("Free Fire India का पहला निर्धारित लॉन्च दिन कौन सा था?","5 सितंबर 2023",["15 अगस्त 2023","2 अक्टूबर 2023","26 जनवरी 2024"]),
+Q("Free Fire India के ब्रांड एम्बेसडर कौन बनाए गए थे?","महेंद्र सिंह धोनी",["विराट कोहली","रोहित शर्मा","सचिन तेंदुलकर"]),
+Q("Free Fire India में MS Dhoni के किरदार का नाम क्या रखा गया था?","Thala",["Captain","Mahi","Champion"]),
+Q("Free Fire India किस कंपनी का भारतीय संस्करण है?","Garena",["Krafton","Riot Games","Ubisoft"]),
+Q("Free Fire India की आधिकारिक लॉन्च डेट 2026 में क्या थी?","28 अक्टूबर 2026",["15 अगस्त 2026","5 सितंबर 2026","26 जनवरी 2026"]),
+Q("Free Fire India को भारत में किस नाम से जाना जाता है?","FFI",["BGMI","PUBG","COD"]),
+Q("Free Fire India का मुख्य उद्देश्य किस बाजार के लिए विशेष अनुभव देना है?","भारतीय बाजार",["अमेरिकी बाजार","यूरोपीय बाजार","जापानी बाजार"])
+],
+medium:[
+Q("Garena ने Free Fire India की लॉन्च घोषणा किस तारीख को की थी?","31 अगस्त 2023",["15 अगस्त 2023","5 सितंबर 2023","1 जनवरी 2024"]),
+Q("Free Fire India का 2023 वाला निर्धारित लॉन्च क्यों टाला गया था?","गेमप्ले और स्थानीयकरण को बेहतर बनाने के लिए",["फोन की कमी के कारण","मैप हटाने के लिए","टूर्नामेंट के कारण"]),
+Q("Free Fire India के डेटा होस्टिंग से जुड़ी भारतीय कंपनी कौन थी?","Yotta",["Infosys","Wipro","TCS"]),
+Q("Free Fire India में MS Dhoni किस रूप में शामिल किए जाने वाले थे?","खेलने योग्य किरदार",["कमेंटेटर","रेफरी","मैप डिजाइनर"]),
+Q("Free Fire India में लंबे समय तक खेलने पर कौन-सी सुविधा बताई गई थी?","Take A Break Reminder",["Auto Download","Free Internet","Unlimited Coins"]),
+Q("Free Fire India में नाबालिग खिलाड़ियों के लिए कौन-सी सुविधा घोषित की गई थी?","OTP Verification",["Unlimited Spending","No Login","Guest Tournament"]),
+Q("Free Fire India में खर्च को नियंत्रित करने के लिए कौन-सी सुविधा बताई गई थी?","Spending Limits",["Free Diamonds","Unlimited Purchases","Daily Bonus Only"]),
+Q("Free Fire India में भारतीय यूजर्स के डेटा के लिए किस प्रकार की व्यवस्था की गई थी?","भारत में स्थानीय डेटा होस्टिंग",["केवल विदेश में डेटा","कोई डेटा व्यवस्था नहीं","केवल ऑफलाइन डेटा"]),
+Q("Free Fire India की 2026 की आधिकारिक लॉन्च तारीख क्या है?","28 अक्टूबर 2026",["28 सितंबर 2026","30 अगस्त 2026","5 नवंबर 2026"]),
+Q("Free Fire India के आधिकारिक लॉन्च की जानकारी किसने प्रकाशित की?","Garena",["Google","Microsoft","Apple"])
+],
+hard:[
+Q("Garena ने 2023 में Free Fire India के लिए शुरुआत में कौन-सी तारीख तय की थी?","5 सितंबर 2023",["31 अगस्त 2023","28 अक्टूबर 2023","15 सितंबर 2023"]),
+Q("Free Fire India का 2023 में लॉन्च किस तारीख को स्थगित किया गया था?","4 सितंबर 2023",["1 अगस्त 2023","15 सितंबर 2023","26 जनवरी 2023"]),
+Q("Free Fire India के डेटा होस्टिंग पार्टनर Yotta का संबंध किस समूह से है?","Hiranandani Group",["Tata Group","Adani Group","Mahindra Group"]),
+Q("Free Fire India में MS Dhoni के किरदार का नाम किस उपनाम पर रखा गया?","Thala",["Mahi","Captain Cool","Hitman"]),
+Q("Free Fire India की आधिकारिक वेबसाइट किस कंपनी के गेम से संबंधित है?","Garena",["Krafton","Valve","Epic Games"]),
+Q("Free Fire India में खिलाड़ियों को सुरक्षित खेलने के लिए कौन-सा फीचर घोषित किया गया था?","Playtime Limits",["Unlimited Playtime","Auto Rank Up","Free Rank"]),
+Q("Free Fire India में Toxicity से जुड़ी समस्या के लिए कौन-सा फीचर बताया गया था?","Toxicity Reporting Mechanism",["Auto Diamond","Free Character","Map Sharing"]),
+Q("Free Fire India की 2026 की लॉन्च तारीख कौन-सी थी?","28 अक्टूबर 2026",["5 सितंबर 2023","31 अगस्त 2023","14 फरवरी 2022"]),
+Q("Free Fire India के लॉन्च के साथ किस भारतीय त्योहार का विशेष अभियान रखा गया था?","दीवाली",["होली","ईद","पोंगल"]),
+Q("Free Fire India को 2026 में किस रूप में उपलब्ध कराया गया?","अलग Standalone App",["केवल वेबसाइट","केवल PC गेम","केवल वीडियो ऐप"])
+]
+},
+  cricket:{
+easy:[
+Q("क्रिकेट की एक टीम में कितने खिलाड़ी होते हैं?","11",["10","12","9"]),
+Q("क्रिकेट में गेंद को मारने के लिए किसका उपयोग होता है?","बल्ला",["स्टंप","हेलमेट","ग्लव्स"]),
+Q("क्रिकेट में एक ओवर में कितनी वैध गेंदें होती हैं?","6",["4","5","8"]),
+Q("भारत ने पहला ODI विश्व कप किस वर्ष जीता था?","1983",["1987","1992","2011"]),
+Q("क्रिकेट में LBW का पूरा नाम क्या है?","Leg Before Wicket",["Long Bat Wicket","Left Before Wide","Leg Bat Win"]),
+Q("क्रिकेट में विकेट के पीछे कौन खड़ा होता है?","विकेटकीपर",["गेंदबाज","अंपायर","कप्तान"]),
+Q("भारत की क्रिकेट टीम का घरेलू मैदान किस शहर में है?","कोई एक घरेलू मैदान नहीं",["केवल दिल्ली","केवल मुंबई","केवल चेन्नई"]),
+Q("क्रिकेट में शून्य रन पर आउट होने को क्या कहते हैं?","डक",["हैट्रिक","यॉर्कर","बाउंसर"]),
+Q("एक दिवसीय अंतरराष्ट्रीय क्रिकेट को क्या कहते हैं?","ODI",["T20","Test","IPL"]),
+Q("क्रिकेट में अंपायर का मुख्य काम क्या है?","मैच के नियम लागू करना",["केवल रन बनाना","दर्शकों को बुलाना","टीम चुनना"])
+],
+medium:[
+Q("भारत ने पहला T20 विश्व कप किस वर्ष जीता था?","2007",["2009","2011","2013"]),
+Q("क्रिकेट में लगातार तीन गेंदों पर तीन विकेट लेने को क्या कहते हैं?","हैट्रिक",["सेंचुरी","डक","सिक्सर"]),
+Q("भारत के पहले टेस्ट कप्तान कौन थे?","सी. के. नायडू",["कपिल देव","सुनील गावस्कर","विजय हजारे"]),
+Q("एक टेस्ट मैच अधिकतम कितने दिनों का निर्धारित होता है?","5 दिन",["3 दिन","4 दिन","6 दिन"]),
+Q("क्रिकेट में पिच की लंबाई कितनी होती है?","22 गज",["20 गज","24 गज","25 गज"]),
+Q("भारत ने 2011 क्रिकेट विश्व कप किसे हराकर जीता था?","श्रीलंका",["ऑस्ट्रेलिया","पाकिस्तान","न्यूजीलैंड"]),
+Q("IPL का पूरा नाम क्या है?","Indian Premier League",["International Player League","Indian Power League","International Premier League"]),
+Q("क्रिकेट में DRS का पूरा नाम क्या है?","Decision Review System",["Direct Run System","Digital Review Score","Decision Run Signal"]),
+Q("भारत ने 2024 T20 विश्व कप फाइनल में किसे हराया था?","दक्षिण अफ्रीका",["ऑस्ट्रेलिया","इंग्लैंड","न्यूजीलैंड"]),
+Q("क्रिकेट में एक शतक कितने रन का होता है?","100",["50","150","200"])
+],
+hard:[
+Q("टेस्ट क्रिकेट में भारत की ओर से पहला तिहरा शतक किसने बनाया था?","वीरेंद्र सहवाग",["सचिन तेंदुलकर","राहुल द्रविड़","सुनील गावस्कर"]),
+Q("क्रिकेट विश्व कप का पहला आयोजन किस वर्ष हुआ था?","1975",["1971","1979","1983"]),
+Q("भारत ने 1983 विश्व कप फाइनल में किस टीम को हराया था?","वेस्टइंडीज",["ऑस्ट्रेलिया","इंग्लैंड","पाकिस्तान"]),
+Q("टेस्ट क्रिकेट में एक पारी में 10 विकेट लेने वाले भारतीय गेंदबाज कौन हैं?","अनिल कुंबले",["कपिल देव","हरभजन सिंह","जहीर खान"]),
+Q("क्रिकेट में मेडन ओवर का क्या अर्थ है?","ओवर में कोई रन न देना",["छह विकेट लेना","छह चौके मारना","बिना गेंद फेंके ओवर पूरा करना"]),
+Q("भारत ने 2023 ODI विश्व कप फाइनल किस टीम के खिलाफ खेला था?","ऑस्ट्रेलिया",["इंग्लैंड","न्यूजीलैंड","दक्षिण अफ्रीका"]),
+Q("क्रिकेट में सबसे लंबा प्रारूप कौन-सा है?","टेस्ट क्रिकेट",["T20","ODI","T10"]),
+Q("भारत ने 2025 ICC Champions Trophy फाइनल में किसे हराया था?","न्यूजीलैंड",["ऑस्ट्रेलिया","पाकिस्तान","दक्षिण अफ्रीका"]),
+Q("भारत के लिए टेस्ट क्रिकेट में पहला दोहरा शतक किसने बनाया था?","पॉली उमरीगर",["विजय हजारे","सुनील गावस्कर","गुंडप्पा विश्वनाथ"]),
+Q("क्रिकेट में यॉर्कर गेंद सामान्यतः कहाँ डाली जाती है?","बल्लेबाज के पैरों के पास",["बल्लेबाज के सिर के ऊपर","बाउंड्री के बाहर","विकेटकीपर के पीछे"])
+]
+},
+  bts:{
+easy:[
+Q("BTS किस देश का म्यूजिक ग्रुप है?","दक्षिण कोरिया",["जापान","चीन","भारत"]),
+Q("BTS का पूरा नाम क्या है?","Bangtan Sonyeondan",["Best Team Stars","Beyond The Sky","Bangtan Superstar"]),
+Q("BTS में कितने सदस्य हैं?","7",["5","6","8"]),
+Q("BTS के फैंस को क्या कहा जाता है?","ARMY",["BLINK","ONCE","MOA"]),
+Q("BTS का सबसे बड़ा सदस्य कौन है?","Jin",["Jungkook","V","Jimin"]),
+Q("BTS का सबसे छोटा सदस्य कौन है?","Jungkook",["Jin","RM","SUGA"]),
+Q("BTS का लीडर कौन है?","RM",["Jin","Jimin","V"]),
+Q("BTS का डेब्यू किस वर्ष हुआ था?","2013",["2011","2015","2017"]),
+Q("BTS का पहला सिंगल कौन-सा था?","No More Dream",["Dynamite","Butter","Fake Love"]),
+Q("BTS के आधिकारिक फैनडम का नाम क्या है?","ARMY",["VIP","EXO-L","STAY"])
+],
+medium:[
+Q("BTS का पहला स्टूडियो एल्बम कौन-सा था?","Dark & Wild",["Wings","Love Yourself: Tear","Map of the Soul: 7"]),
+Q("BTS का गाना Dynamite किस वर्ष रिलीज हुआ था?","2020",["2018","2019","2021"]),
+Q("BTS में SUGA का असली नाम क्या है?","Min Yoongi",["Kim Namjoon","Park Jimin","Kim Taehyung"]),
+Q("V का असली नाम क्या है?","Kim Taehyung",["Jeon Jungkook","Kim Seokjin","Min Yoongi"]),
+Q("Jimin का पूरा नाम क्या है?","Park Jimin",["Kim Jimin","Jeon Jimin","Jung Jimin"]),
+Q("BTS का गाना Butter किस वर्ष रिलीज हुआ था?","2021",["2019","2020","2022"]),
+Q("BTS की एजेंसी का नाम क्या है?","BIGHIT MUSIC",["YG Entertainment","SM Entertainment","JYP Entertainment"]),
+Q("BTS के सदस्य RM का असली नाम क्या है?","Kim Namjoon",["Kim Taehyung","Min Yoongi","Jeon Jungkook"]),
+Q("BTS का गाना Boy With Luv किस एल्बम में है?","Map of the Soul: Persona",["Wings","Dark & Wild","BE"]),
+Q("BTS का पहला ग्रैमी नामांकन किस गाने के लिए हुआ था?","Dynamite",["Butter","DNA","Spring Day"])
+],
+hard:[
+Q("BTS का डेब्यू एल्बम कौन-सा था?","2 Cool 4 Skool",["Dark & Wild","Wings","BE"]),
+Q("BTS का पहला कोरियाई नंबर 1 Billboard Hot 100 गाना कौन-सा था?","Dynamite",["DNA","Fake Love","Spring Day"]),
+Q("BTS का एल्बम Map of the Soul: 7 किस वर्ष रिलीज हुआ था?","2020",["2018","2019","2021"]),
+Q("BTS के गाने Spring Day में मुख्य रूप से कौन-सी भावना दिखाई गई है?","याद और बिछड़ने की भावना",["खेल","यात्रा","कॉमेडी"]),
+Q("BTS के सदस्य Jin का असली नाम क्या है?","Kim Seokjin",["Kim Namjoon","Park Jimin","Min Yoongi"]),
+Q("BTS के गाने Life Goes On का एल्बम कौन-सा है?","BE",["Wings","Dark & Wild","Love Yourself: Answer"]),
+Q("BTS ने अपना पहला Billboard Hot 100 नंबर 1 किस गाने से हासिल किया?","Dynamite",["DNA","Butter","Boy With Luv"]),
+Q("BTS का पहला अंग्रेजी भाषा का सिंगल कौन-सा था?","Dynamite",["Butter","Permission to Dance","My Universe"]),
+Q("BTS के सदस्य Jungkook का पूरा नाम क्या है?","Jeon Jungkook",["Kim Jungkook","Park Jungkook","Lee Jungkook"]),
+Q("BTS के एल्बम Wings का मुख्य वर्ष कौन-सा है?","2016",["2014","2015","2018"])
+]
+}
+};
+
+  // ===============================
+// CATEGORY DISPLAY
+// ===============================
+
+function renderCategories() {
+  const box = $("categoryCards");
+  if (!box) {
+    console.error("Category container #categoryCards not found");
+    return;
+  }
+  box.innerHTML = "";
+  if (!Array.isArray(categories) || categories.length === 0) {
+    box.textContent = "अभी Categories उपलब्ध नहीं हैं।";
+    return;
+  }
+  categories.forEach(category => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "category";
+    card.innerHTML = `
+      <span class="emoji">${category.emoji || "🎯"}</span>
+      <strong></strong>
+      <small></small>
+    `;
+    card.querySelector("strong").textContent = category.name || "Quiz";
+    card.querySelector("small").textContent = category.detail || "क्विज़ खेलें";
+    card.addEventListener("click", () => selectCategory(category));
+    box.appendChild(card);
+  });
+  console.log("Categories rendered:", box.children.length);
+}
+
+// ===============================
+// CATEGORY SELECT
+// ===============================
+
+function selectCategory(category) {
+  selectedCategory = category.id;
+  selectedLevel = "";
+
+  $("selectedCategoryTitle").textContent =
+    category.emoji + " " + category.name;
+
+  $("levelPanel").classList.remove("hidden");
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+
+  document.querySelectorAll(".level-btn").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  $("startBtn").disabled = true;
+  $("selectionStatus").textContent = "पहले Level चुनें।";
+
+  $("levelPanel").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+// ===============================
+// LEVEL SELECT
+// ===============================
+
+document.querySelectorAll(".level-btn").forEach(button => {
+  button.addEventListener("click", () => {
+
+    selectedLevel = button.dataset.level;
+
+    document.querySelectorAll(".level-btn").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    $("selectionStatus").textContent =
+      "Selected Level: " + selectedLevel.toUpperCase();
+
+    $("startBtn").disabled = false;
+  });
+});
+
+// ===============================
+// START QUIZ
+// ===============================
+
+function startQuiz() {
+
+  if (!selectedCategory || !selectedLevel) {
+    showStatus("पहले Category और Level चुनें!", true);
+    return;
+  }
+
+  const questions =
+    questionBank[selectedCategory]?.[selectedLevel];
+
+  if (!questions || questions.length === 0) {
+    showStatus("Questions उपलब्ध नहीं हैं!", true);
+    return;
+  }
+
+  quizQuestions = shuffleArray(questions);
+
+  questionIndex = 0;
+  score = 0;
+  answered = false;
+
+  $("levelPanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+  $("quizPanel").classList.remove("hidden");
+
+  $("quizPanel").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+  showQuestion();
+}
+
+$("startBtn").addEventListener("click", startQuiz);
+
+// ===============================
+// SHOW QUESTION
+// ===============================
+
+function showQuestion() {
+
+  answered = false;
+
+  const question = quizQuestions[questionIndex];
+
+  $("questionCount").textContent =
+    `प्रश्न ${questionIndex + 1} / ${quizQuestions.length}`;
+
+  $("quizScore").textContent = "अंक: " + score;
+
+  $("questionText").textContent = question.question;
+
+  $("progressBar").style.width =
+    ((questionIndex / quizQuestions.length) * 100) + "%";
+
+  $("answerStatus").textContent = "";
+
+  $("nextBtn").disabled = true;
+
+  $("nextBtn").textContent =
+    questionIndex === quizQuestions.length - 1
+      ? "🏆 RESULT देखें"
+      : "अगला प्रश्न";
+
+  const optionsBox = $("optionsBox");
+
+  optionsBox.innerHTML = "";
+
+  question.options.forEach(option => {
+
+    const button = document.createElement("button");
+
+    button.className = "option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      checkAnswer(button, option, question);
+    });
+
+    optionsBox.appendChild(button);
+
+  });
+}
+
+// ===============================
+// CHECK ANSWER
+// ===============================
+
+function checkAnswer(button, selected, question) {
+
+  if (answered) return;
+
+  answered = true;
+
+  const correct = selected === question.answer;
+
+  document.querySelectorAll(".option").forEach(option => {
+
+    option.disabled = true;
+
+    if (option.textContent === question.answer) {
+      option.classList.add("correct");
+    }
+
+  });
+
+  if (correct) {
+
+    score += 5;
+
+    button.classList.add("correct");
+
+    $("answerStatus").textContent =
+      "🎉 बिल्कुल सही! +5 अंक";
+
+    $("answerStatus").style.color = "#20d99a";
+
+  } else {
+
+    button.classList.add("wrong");
+
+    $("answerStatus").textContent =
+      "❌ गलत जवाब! सही उत्तर: " + question.answer;
+
+    $("answerStatus").style.color = "#ff526f";
+
+  }
+
+  $("quizScore").textContent = "अंक: " + score;
+
+  $("nextBtn").disabled = false;
+
+}
+
+// ===============================
+// NEXT QUESTION
+// ===============================
+
+$("nextBtn").addEventListener("click", () => {
+
+  if (!answered) return;
+
+  questionIndex++;
+
+  if (questionIndex < quizQuestions.length) {
+
+    showQuestion();
+
+  } else {
+
+    finishQuiz();
+
+  }
+
+});
+  // ===============================
+// QUIZ RESULT
+// ===============================
+
+async function finishQuiz() {
+
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.remove("hidden");
+
+  $("progressBar").style.width = "100%";
+
+  $("finalScore").textContent =
+    score + " / " + (quizQuestions.length * 5);
+
+  let percentage =
+    Math.round((score / (quizQuestions.length * 5)) * 100);
+
+  if (percentage >= 80) {
+    $("resultMessage").textContent =
+      "🏆 शानदार! आप Quiz King हैं!";
+  } else if (percentage >= 50) {
+    $("resultMessage").textContent =
+      "👏 बहुत अच्छा प्रयास! ऐसे ही आगे बढ़ें।";
+  } else {
+    $("resultMessage").textContent =
+      "💪 अभ्यास करते रहें, अगली बार बेहतर होगा!";
+  }
+
+  if (currentUser) {
+    await saveQuizScore();
+  } else {
+    $("resultMessage").textContent +=
+      " Score सेव करने के लिए Google Login करें।";
+  }
+
+  $("resultPanel").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+// ===============================
+// SAVE QUIZ SCORE
+// ===============================
+
+async function saveQuizScore() {
+
+  if (!currentUser || savingScore) return;
+
+  savingScore = true;
+
+  try {
+
+    const userRef = db.ref("leaderboard/" + currentUser.uid);
+
+    await userRef.transaction(currentData => {
+
+      if (currentData === null) {
+        currentData = {
+          name: currentUser.displayName || "Player",
+          photo: currentUser.photoURL || "",
+          points: 0
+        };
+      }
+
+      currentData.name =
+        currentUser.displayName || currentData.name;
+
+      currentData.photo =
+        currentUser.photoURL || currentData.photo;
+
+      currentData.points =
+        (currentData.points || 0) + score;
+
+      return currentData;
+
+    });
+
+    $("resultMessage").textContent +=
+      " आपका Score Leaderboard में सेव हो गया!";
+
+    loadLeaderboard();
+
+  } catch (error) {
+
+    console.error("Score Save Error:", error);
+
+    $("resultMessage").textContent +=
+      " Score सेव नहीं हो पाया।";
+
+  }
+
+  savingScore = false;
+}
+
+// ===============================
+// GOOGLE LOGIN
+// ===============================
+
+$("loginBtn").addEventListener("click", async () => {
+  const button = $("loginBtn");
+  button.disabled = true;
+  button.textContent = "Connecting...";
+  showStatus("Google Login शुरू हो रहा है...");
+  try {
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    // Redirect flow is preferred on Android Chrome.
+    await auth.signInWithRedirect(provider);
+  } catch (error) {
+    console.error("Google Login Error:", error);
+    showStatus("Login Error: " + (error.code || error.message) +
+      " | Firebase में Authorized domains जाँचें।", true);
+    button.disabled = false;
+    button.textContent = "Google Login";
+  }
+});
+
+auth.getRedirectResult().then(result => {
+  if (result && result.user) {
+    showStatus("Welcome " + (result.user.displayName || "Player"));
+  }
+}).catch(error => {
+  console.error("Google Redirect Result Error:", error);
+  showStatus("Google Login Error: " + (error.code || error.message) +
+    " | Firebase Authorized domains जाँचें।", true);
+});
+
+// ===============================
+// LOGOUT
+// ===============================
+
+$("logoutBtn").addEventListener("click", async () => {
+
+  try {
+
+    await auth.signOut();
+
+    showStatus("आप Logout हो गए हैं।");
+
+  } catch (error) {
+
+    console.error(error);
+
+  }
+
+});
+
+// ===============================
+// AUTH STATE
+// ===============================
+
+auth.onAuthStateChanged(user => {
+
+  currentUser = user;
+
+  if (user) {
+
+    $("userName").textContent =
+      user.displayName || "Player";
+
+    $("loginBtn").classList.add("hidden");
+
+    $("logoutBtn").classList.remove("hidden");
+
+    showStatus("Welcome " + (user.displayName || "Player"));
+
+    loadLeaderboard();
+
+  } else {
+
+    $("userName").textContent = "लॉगिन नहीं है";
+
+    $("loginBtn").classList.remove("hidden");
+
+    $("logoutBtn").classList.add("hidden");
+
+  }
+
+});
+
+// ===============================
+// LOAD LEADERBOARD
+// ===============================
+
+async function loadLeaderboard() {
+
+  try {
+
+    const snapshot =
+      await db.ref("leaderboard").once("value");
+
+    const data = snapshot.val() || {};
+
+    const players = Object.entries(data).map(
+      ([uid, player]) => ({
+        uid,
+        name: player.name || "Player",
+        points: player.points || 0
+      })
+    );
+
+    players.sort((a,b) => b.points - a.points);
+
+    const body = $("leaderboardBody");
+
+    body.innerHTML = "";
+
+    if (players.length === 0) {
+
+      body.innerHTML =
+        '<tr><td colspan="3">अभी कोई Player नहीं है।</td></tr>';
+
+      return;
+
+    }
+
+    players.slice(0,20).forEach((player,index) => {
+
+      const row = document.createElement("tr");
+
+      if (currentUser && player.uid === currentUser.uid) {
+        row.classList.add("me");
+      }
+
+      row.innerHTML = `
+        <td>${index + 1}</td>
+        <td></td>
+        <td>${player.points}</td>
+      `;
+
+      row.children[1].textContent = player.name;
+
+      body.appendChild(row);
+
+    });
+
+  } catch (error) {
+
+    console.error("Leaderboard Error:", error);
+
+    $("leaderboardBody").innerHTML =
+      '<tr><td colspan="3">डेटा लोड नहीं हुआ: ' +
+      String(error.code || error.message || "Unknown error").replace(/[<>]/g, "") +
+      '</td></tr>';
+
+  }
+
+}
+
+$("refreshBoardBtn").addEventListener(
+  "click",
+  loadLeaderboard
+);
+
+// ===============================
+// HOME BUTTON
+// ===============================
+
+$("homeBtn").addEventListener("click", () => {
+
+  $("resultPanel").classList.add("hidden");
+
+  $("levelPanel").classList.add("hidden");
+
+  $("quizPanel").classList.add("hidden");
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+});
+
+// ===============================
+// INITIALIZE
+// ===============================
+
+renderCategories();
+
+loadLeaderboard();
+  // ===============================
+// FUN CHALLENGE ZONE
+// ===============================
+
+let challengeTimer = null;
+let challengeTime = 30;
+let challengePoints = 0;
+
+const challenges = {
+  Funny: [
+    "10 सेकंड तक हँसने की एक्टिंग करो!",
+    "किसी मजेदार आवाज में अपना नाम बोलो!"
+  ],
+  Brain: [
+    "एक मिनट में 5 जानवरों के नाम बताओ!",
+    "बिना रुके 10 फलों के नाम बताओ!"
+  ],
+  Acting: [
+    "एक क्रिकेट खिलाड़ी की एक्टिंग करो!",
+    "किसी रोबोट की तरह बोलो!"
+  ],
+  Singing: [
+    "अपना पसंदीदा गाना गुनगुनाओ!"
+  ],
+  Quick: [
+    "10 सेकंड में 5 रंगों के नाम बताओ!"
+  ],
+  Random: [
+    "आज का अपना सबसे मजेदार अनुभव बताओ!"
+  ]
+};
+
+function startChallenge(category) {
+
+  clearInterval(challengeTimer);
+
+  challengeTime = 30;
+
+  $("challengeTime").textContent = challengeTime;
+
+  const list = challenges[category] || challenges.Random;
+
+  const task = list[
+    Math.floor(Math.random() * list.length)
+  ];
+
+  $("challengeQuestion").textContent = task;
+
+  $("challengePanel").classList.remove("hidden");
+
+  $("challengeStartBtn").disabled = true;
+
+  challengeTimer = setInterval(() => {
+
+    challengeTime--;
+
+    $("challengeTime").textContent = challengeTime;
+
+    if (challengeTime <= 0) {
+
+      clearInterval(challengeTimer);
+
+      $("challengeQuestion").textContent =
+        "⏰ समय समाप्त! शानदार कोशिश!";
+
+      $("challengeStartBtn").disabled = false;
+
+    }
+
+  }, 1000);
+
+}
+
+// ===============================
+// CHALLENGE BUTTONS
+// ===============================
+
+document.querySelectorAll("[data-challenge]").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    startChallenge(button.dataset.challenge);
+
+  });
+
+});
+
+$("challengeStartBtn").addEventListener("click", () => {
+
+  const today = new Date().toDateString();
+
+  const key = "challenge_" + today;
+
+  if (localStorage.getItem(key)) {
+
+    $("challengeQuestion").textContent =
+      "आज के Challenge के Points पहले ही मिल चुके हैं!";
+
+    return;
+
+  }
+
+  localStorage.setItem(key, "done");
+
+  challengePoints += 5;
+
+  if (currentUser) {
+    db.ref("leaderboard/" + currentUser.uid + "/points")
+      .transaction(points => (points || 0) + 5)
+      .then(() => loadLeaderboard())
+      .catch(error => console.error(error));
+  }
+
+  $("challengeQuestion").textContent =
+    "🎉 बधाई! आपको 5 Bonus Points मिले!";
+
+});
+
+// ===============================
+// 3D BACKGROUND ANIMATION
+// ===============================
+
+const canvas = document.getElementById("threeCanvas");
+
+if (canvas && window.THREE) {
+
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(
+    65,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    1000
+  );
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha:true,
+    antialias:true
+  });
+
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
+
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+  );
+
+  camera.position.z = 8;
+
+  const geometry = new THREE.TorusGeometry(
+    2,
+    0.025,
+    16,
+    100
+  );
+
+  const material = new THREE.MeshBasicMaterial({
+    color:0x8b5cf6
+  });
+
+  const ring = new THREE.Mesh(geometry, material);
+
+  scene.add(ring);
+
+  const particlesGeometry =
+    new THREE.BufferGeometry();
+
+  const particleCount = 1200;
+
+  const positions = new Float32Array(
+    particleCount * 3
+  );
+
+  for (let i = 0; i < particleCount * 3; i++) {
+
+    positions[i] =
+      (Math.random() - 0.5) * 30;
+
+  }
+
+  particlesGeometry.setAttribute(
+    "position",
+    new THREE.BufferAttribute(positions, 3)
+  );
+
+  const particlesMaterial =
+    new THREE.PointsMaterial({
+      color:0xffffff,
+      size:0.025
+    });
+
+  const stars = new THREE.Points(
+    particlesGeometry,
+    particlesMaterial
+  );
+
+  scene.add(stars);
+
+  function animate3D() {
+
+    requestAnimationFrame(animate3D);
+
+    ring.rotation.x += 0.001;
+
+    ring.rotation.y += 0.002;
+
+    stars.rotation.y += 0.0003;
+
+    renderer.render(scene, camera);
+
+  }
+
+  animate3D();
+
+  window.addEventListener("resize", () => {
+
+    camera.aspect =
+      window.innerWidth / window.innerHeight;
+
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(
+      window.innerWidth,
+      window.innerHeight
+    );
+
+  });
+
+}
+
+// ===============================
+// FINAL INITIALIZATION
+// ===============================
+
+// Final safety check: render categories after the complete page script loads.
+try {
+  renderCategories();
+} catch (error) {
+  console.error("Category Render Error:", error);
+  const categoryBox = document.getElementById("categoryCards");
+  if (categoryBox) categoryBox.textContent = "Categories लोड नहीं हुईं: " + error.message;
+}
+console.log("GSP QUIZ CENTER BLACK RED Loaded!");
