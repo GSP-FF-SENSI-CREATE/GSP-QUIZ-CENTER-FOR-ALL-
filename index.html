@@ -390,3 +390,106 @@ make("ओजोन परत मुख्यतः किससे सुरक�
 make("सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?","बृहस्पति","पृथ्वी","मंगल","शुक्र")
 ]}
 };
+
+const categories=[
+{id:"freefire",name:"FREE FIRE QUIZES",emoji:"🎮",desc:"Free Fire & MAX"},
+{id:"freefireindia",name:"FREE FIRE INDIA QUIZES",emoji:"🇮🇳",desc:"India Edition"},
+{id:"indianmovies",name:"INDIAN MOVIES QUIZES",emoji:"🎬",desc:"भारतीय सिनेमा"},
+{id:"bts",name:"BTS QUIZES",emoji:"🎵",desc:"BTS & ARMY"},
+{id:"cricket",name:"CRICKET QUIZES",emoji:"🏏",desc:"Cricket World"},
+{id:"gk",name:"GENERAL KNOWLEDGE",emoji:"🧠",desc:"GK & India"}
+];
+const $=id=>document.getElementById(id);
+let selectedCategory="",selectedLevel="",questions=[],index=0,score=0,answered=false,guestName=localStorage.getItem("gspGuestName")||"Guest Player";
+$("guestName").value=guestName;
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function show(id){$(id).classList.remove("hidden")}
+function hide(id){$(id).classList.add("hidden")}
+function status(msg){$("mainStatus").textContent=msg}
+function renderCategories(){
+ $("categories").innerHTML="";
+ categories.forEach(c=>{const b=document.createElement("button");b.className="category";b.innerHTML=`<span class="emoji">${c.emoji}</span><strong>${c.name}</strong><small>${c.desc}</small>`;b.onclick=()=>chooseCategory(c);$("categories").appendChild(b)})
+}
+function chooseCategory(c){
+ selectedCategory=c.id;selectedLevel="";
+ $("categoryTitle").textContent=c.emoji+" "+c.name;
+ document.querySelectorAll(".level").forEach(x=>x.classList.remove("active"));
+ $("startBtn").disabled=true;$("selectionText").textContent="पहले Level चुनें।";
+ show("levelPanel");hide("quizPanel");hide("resultPanel");
+ $("levelPanel").scrollIntoView({behavior:"smooth",block:"center"});
+}
+document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{
+ selectedLevel=b.dataset.level;document.querySelectorAll(".level").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ const count={easy:5,medium:10,hard:20}[selectedLevel];
+ $("selectionText").textContent=`${selectedLevel.toUpperCase()} में ${count} अलग प्रश्न होंगे।`; $("startBtn").disabled=false;
+});
+$("startBtn").onclick=()=>{
+ const pool=bank[selectedCategory]?.[selectedLevel]||[];
+ const count={easy:5,medium:10,hard:20}[selectedLevel];
+ if(pool.length<count){status("इस Level के प्रश्न पूरे उपलब्ध नहीं हैं।");return}
+ questions=shuffle(pool).slice(0,count).map(q=>({...q,opts:shuffle(q.opts)}));
+ index=0;score=0;answered=false;hide("levelPanel");hide("resultPanel");show("quizPanel");renderQuestion();$("quizPanel").scrollIntoView({behavior:"smooth"});
+};
+function renderQuestion(){
+ answered=false;const q=questions[index];
+ $("qCount").textContent=`प्रश्न ${index+1}/${questions.length}`;$("qPoints").textContent=`Points: ${score}`;
+ $("question").textContent=q.q;$("progress").style.width=`${index/questions.length*100}%`;$("feedback").textContent="";
+ $("nextBtn").disabled=true;$("nextBtn").textContent=index===questions.length-1?"🏆 RESULT देखें":"अगला प्रश्न";
+ $("answers").innerHTML="";
+ q.opts.forEach(option=>{const b=document.createElement("button");b.className="answer";b.textContent=option;b.onclick=()=>checkAnswer(b,option,q);$("answers").appendChild(b)});
+}
+function checkAnswer(button,choice,q){
+ if(answered)return;answered=true;const correct=choice===q.a;
+ document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.textContent===q.a)b.classList.add("correct")});
+ if(correct){score+=5;button.classList.add("correct");$("feedback").textContent="🎉 सही जवाब! +5 Points";$("feedback").style.color="var(--green)"}
+ else{button.classList.add("wrong");$("feedback").textContent="❌ सही उत्तर: "+q.a;$("feedback").style.color="var(--red)"}
+ $("qPoints").textContent=`Points: ${score}`;$("nextBtn").disabled=false;
+}
+$("nextBtn").onclick=()=>{if(!answered)return;index++;if(index<questions.length)renderQuestion();else finishQuiz()};
+async function finishQuiz(){
+ hide("quizPanel");show("resultPanel");$("progress").style.width="100%";
+ $("finalScore").textContent=`${score} / ${questions.length*5}`;
+ $("resultText").textContent=`आपने ${questions.length} प्रश्नों में से ${score/5} सही किए।`;
+ if(currentUser){await saveScore()}else{$("resultText").textContent+=" Google Login करके Global Leaderboard में अपना score जोड़ें।"}
+ updateProfile();$("resultPanel").scrollIntoView({behavior:"smooth"});
+}
+$("homeBtn").onclick=()=>{hide("resultPanel");hide("quizPanel");hide("levelPanel");window.scrollTo({top:0,behavior:"smooth"})};
+$("saveNameBtn").onclick=()=>{guestName=$("guestName").value.trim().slice(0,24)||"Guest Player";$("guestName").value=guestName;localStorage.setItem("gspGuestName",guestName);updateProfile();status("Player name सेव हो गया।")};
+function updateProfile(){
+ const local=JSON.parse(localStorage.getItem("gspLocalStats")||'{"points":0,"quizzes":0}');
+ $("myPoints").textContent=currentUser?(currentUser.points||0):local.points;
+ $("myCoins").textContent=currentUser?(currentUser.points||0):local.points;
+ $("myQuizzes").textContent=local.quizzes;
+}
+async function saveScore(){
+ if(!db||!currentUser)return;
+ try{
+  const ref=db.ref("leaderboard/"+currentUser.uid);
+  await ref.transaction(old=>({name:currentUser.displayName||guestName,points:(old?.points||0)+score,updatedAt:firebase.database.ServerValue.TIMESTAMP}));
+  $("resultText").textContent+=" आपका score Leaderboard में सेव हो गया।";
+  loadBoard();
+ }catch(e){console.error(e);$("resultText").textContent+=" Score सेव नहीं हो पाया; Firebase Rules जाँचें।"}
+}
+async function loadBoard(){
+ if(!db){$("board").innerHTML='<tr><td colspan="3">Firebase उपलब्ध नहीं है।</td></tr>';return}
+ try{
+  const snap=await db.ref("leaderboard").once("value");const data=snap.val()||{};
+  const list=Object.entries(data).map(([uid,p])=>({uid,name:p.name||"Player",points:p.points||0})).sort((a,b)=>b.points-a.points).slice(0,20);
+  $("board").innerHTML="";
+  if(!list.length){$("board").innerHTML='<tr><td colspan="3">अभी कोई खिलाड़ी नहीं है।</td></tr>';return}
+  list.forEach((p,i)=>{const tr=document.createElement("tr");const a=document.createElement("td"),b=document.createElement("td"),c=document.createElement("td");a.textContent=i+1;b.textContent=p.name;c.textContent=p.points;tr.append(a,b,c);if(currentUser&&p.uid===currentUser.uid)tr.style.background="#7e5bff22";$("board").appendChild(tr)});
+  $("boardStatus").textContent="Top 20 players";
+ }catch(e){console.error(e);$("board").innerHTML='<tr><td colspan="3">Leaderboard लोड नहीं हुआ। Database Rules जाँचें।</td></tr>'}
+}
+$("refreshBtn").onclick=loadBoard;
+$("loginBtn").onclick=async()=>{if(!auth){status("Firebase सेटअप उपलब्ध नहीं है।");return}try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){status("Login नहीं हुआ: "+e.message)}};
+$("logoutBtn").onclick=()=>auth?.signOut();
+if(auth){auth.onAuthStateChanged(user=>{currentUser=user;if(user){$("userLabel").textContent=user.displayName||"Player";show("logoutBtn");hide("loginBtn")}else{$("userLabel").textContent=guestName;hide("logoutBtn");show("loginBtn")}updateProfile();loadBoard()})}
+$("refreshBtn").addEventListener("click",loadBoard);
+renderCategories();updateProfile();loadBoard();
+
+// Sanity check: every category must have exactly 5 / 10 / 20 questions.
+for(const c of categories){const b=bank[c.id];if(b.easy.length!==5||b.medium.length!==10||b.hard.length!==20)console.warn("Question count mismatch:",c.id,b.easy.length,b.medium.length,b.hard.length)}
+</script>
+</body>
+</html>
