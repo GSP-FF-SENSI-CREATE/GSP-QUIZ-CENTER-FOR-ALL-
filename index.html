@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b1b">
+<title>GSP Quiz Center | New Version</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1b;--panel:#111a35;--panel2:#172344;--blue:#328cff;--cyan:#38e4ff;--purple:#a45bff;--gold:#ffd166;--green:#28d7a0;--red:#ff5b78;--muted:#aab6d3;--line:#ffffff20}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#fff;font-family:Poppins,Hind,sans-serif;background:radial-gradient(circle at 10% 0%,#35216a66,transparent 32%),radial-gradient(circle at 95% 25%,#064b7655,transparent 35%),var(--bg);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1080px,92%);margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:#080d20eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topinner{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:21px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,#fff,#65dfff,#b88aff);-webkit-background-clip:text;color:transparent}
+.account{display:flex;align-items:center;gap:9px}.muted{color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:12px;padding:11px 16px;color:#fff;font-weight:700;background:linear-gradient(110deg,var(--purple),var(--blue));box-shadow:0 8px 22px #4e54d744}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#293653;box-shadow:none;border:1px solid var(--line)}.btn.small{padding:8px 12px;font-size:12px}
+.hero{text-align:center;padding:42px 0 25px}.tag{display:inline-block;padding:7px 14px;border:1px solid #a45bff66;background:#a45bff20;border-radius:30px;color:#dfc7ff;font-size:12px}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.1;margin:17px 0 10px;background:linear-gradient(90deg,#fff,#a8c9ff,#d6aaff);-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:14px;margin:0}
+.channel{display:block;margin:18px auto 0;width:min(520px,100%);padding:13px 16px;border-radius:14px;text-decoration:none;color:#fff;font-weight:800;background:linear-gradient(100deg,#ff315f,#a42cff,#287dff,#16c9d6);background-size:300% 300%;animation:rgb 5s ease infinite;box-shadow:0 8px 28px #6c3aff44}
+@keyframes rgb{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.section-title{font-size:21px;margin:27px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.category{position:relative;overflow:hidden;text-align:left;min-height:130px;padding:18px;border:1px solid var(--line);border-radius:19px;color:white;background:linear-gradient(145deg,#202b50,#10182f);box-shadow:0 14px 30px #0005;transition:.2s}
+.category:hover{transform:translateY(-4px);border-color:#6bcfff}.category .emoji{font-size:30px}.category strong{display:block;margin-top:8px;font-size:15px}.category small{display:block;color:var(--muted);margin-top:4px}
+.panel{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#172344ed,#0e1730ed);box-shadow:0 16px 40px #0005}
+.hidden{display:none!important}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.level{border:1px solid var(--line);border-radius:13px;padding:13px 7px;background:#202e50;color:#fff;font-weight:700}.level.active{background:linear-gradient(110deg,#8b42df,#247bdb);border-color:#b9c9ff}
+#selectionText,.status{font-size:13px;color:var(--muted);margin:12px 0}
+.quizmeta{display:flex;justify-content:space-between;gap:8px;color:var(--cyan);font-size:13px}.track{height:8px;background:#ffffff1b;border-radius:20px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:.25s}
+#question{font-size:19px;line-height:1.6;margin:20px 0}.answers{display:grid;gap:10px}.answer{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#202d4b;color:white;text-align:left}.answer:disabled{opacity:1}.answer.correct{background:#07583f;border-color:var(--green)}.answer.wrong{background:#65213a;border-color:var(--red)}
+#feedback{min-height:25px;margin-top:13px;font-weight:700;font-size:14px}.result{text-align:center}.bigscore{font-size:40px;color:var(--gold);font-weight:800;margin:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#ffffff0b;border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}.stat b{display:block;font-size:21px;color:var(--cyan)}
+input{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0a1228;color:#fff;margin:8px 0 12px}
+table{width:100%;border-collapse:collapse;min-width:280px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px;text-align:left}th{color:var(--cyan)}.tablewrap{overflow-x:auto}
+.notice{padding:13px;border-radius:12px;background:#ffca6b12;border:1px solid #ffca6b55;color:#ffe1a0;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#7885a5;font-size:12px;padding:30px 10px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.category{min-height:120px;padding:14px}.panel{padding:15px}.topinner{min-height:60px}.brand{font-size:17px}.account .muted{display:none}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.levels{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topinner">
+  <div class="brand">GSP QUIZ CENTER ⚡</div>
+  <div class="account"><span class="muted" id="userLabel">Guest Player</span><button class="btn small" id="loginBtn">Google Login</button><button class="btn secondary small hidden" id="logoutBtn">Logout</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <span class="tag">NEW VERSION • PLAY • LEARN • EARN POINTS</span>
+  <h1>GSP QUIZ CENTER</h1>
+  <p>अपनी पसंद की Category चुनें और Leaderboard में जगह बनाएँ।</p>
+  <a class="channel" href="https://youtube.com/@gsp-ff7?si=litTAq-aJzd1qvve" target="_blank" rel="noopener">▶ GSP VORTEX — हमारा YouTube Channel</a>
+</section>
+
+<h2 class="section-title">🎯 Quiz Categories</h2>
+<section class="grid" id="categories"></section>
+
+<section class="panel hidden" id="levelPanel">
+  <h2 id="categoryTitle">Category</h2>
+  <p class="muted">हर Level के प्रश्न अलग होंगे। सही उत्तर पर +5 Points मिलेंगे।</p>
+  <div class="levels">
+    <button class="level" data-level="easy">🟢 EASY · 5 Q</button>
+    <button class="level" data-level="medium">🟡 MEDIUM · 10 Q</button>
+    <button class="level" data-level="hard">🔴 HARD · 20 Q</button>
+  </div>
+  <p id="selectionText">पहले Difficulty चुनें।</p>
+  <button class="btn" id="startBtn" disabled>🚀 START QUIZ</button>
+</section>
+
+<section class="panel hidden" id="quizPanel">
+  <div class="quizmeta"><span id="qCount">Question 1/5</span><span id="qPoints">Points: 0</span></div>
+  <div class="track"><div class="bar" id="progress"></div></div>
+  <h2 id="question"></h2>
+  <div class="answers" id="answers"></div>
+  <div id="feedback"></div>
+  <button class="btn" id="nextBtn" disabled>अगला प्रश्न</button>
+</section>
+
+<section class="panel hidden result" id="resultPanel">
+  <h2>🏆 QUIZ RESULT</h2><div class="bigscore" id="finalScore">0</div><p id="resultText" class="muted"></p>
+  <button class="btn" id="homeBtn">🏠 वापस जाएँ</button>
+</section>
+
+<section class="panel" id="profilePanel">
+  <h2>👤 Player Profile</h2>
+  <p class="muted">अपना नाम दर्ज करें। Google Login करने पर वही नाम Leaderboard में दिखेगा।</p>
+  <input id="guestName" maxlength="24" placeholder="अपना Player Name लिखें">
+  <button class="btn secondary" id="saveNameBtn">नाम सेव करें</button>
+  <div class="stats" style="margin-top:15px">
+    <div class="stat"><b id="myPoints">0</b><span class="muted">मेरे Points</span></div>
+    <div class="stat"><b id="myCoins">0</b><span class="muted">मेरे Coins*</span></div>
+    <div class="stat"><b id="myQuizzes">0</b><span class="muted">Quizzes</span></div>
+  </div>
+  <p class="muted">*Coins इस वर्जन में केवल demo in-app points हैं; इन्हें नकद या Play Store code में बदला नहीं जा सकता।</p>
+</section>
+
+<section class="panel" id="leaderboardPanel">
+  <h2>🏆 Global Leaderboard</h2>
+  <p class="muted">साइन-इन किए हुए खिलाड़ियों के कुल Points।</p>
+  <button class="btn secondary small" id="refreshBtn">↻ Refresh</button>
+  <div class="tablewrap"><table><thead><tr><th>Rank</th><th>Player</th><th>Points</th></tr></thead><tbody id="board"><tr><td colspan="3">Leaderboard लोड हो रहा है…</td></tr></tbody></table></div>
+  <p class="status" id="boardStatus"></p>
+</section>
+
+<section class="panel" id="rewardsPanel">
+  <h2>🎁 Rewards & Coins</h2>
+  <p>Quiz के हर सही जवाब पर 5 Points मिलते हैं। Points आपके प्रोफाइल और Leaderboard में जुड़ेंगे।</p>
+  <div class="notice"><b>महत्वपूर्ण:</b> इस शुरुआती वर्जन में कोई असली पैसे की निकासी, UPI ID जमा करना या Play Store redeem code जारी करना शामिल नहीं है। किसी खिलाड़ी का UPI/payment विवरण इस सार्वजनिक वेबसाइट या Firebase database में न रखें। असली पुरस्कार शुरू करने से पहले अभिभावक/वयस्क संचालक, स्पष्ट नियम, सुरक्षित server-side verification और निजी admin-only access जरूरी हैं।</div>
+</section>
+<p class="status" id="mainStatus"></p>
+</main>
+<footer>© 2026 GSP QUIZ CENTER • New Version</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// Firebase configuration reused from the uploaded project.
+// Before publishing, check Firebase Authentication authorized domains and Realtime Database rules.
+const firebaseConfig = {
+  apiKey: "AIzaSyCF7BUNgVoHVjnt5wE3O6U5t0v_HbgoThU",
+  authDomain: "gsp-quiz-center.firebaseapp.com",
+  databaseURL: "https://gsp-quiz-center-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "gsp-quiz-center",
+  storageBucket: "gsp-quiz-center.firebasestorage.app",
+  messagingSenderId: "413243738031",
+  appId: "1:413243738031:web:d0ee576d4a09cb2a30515a"
+};
+let auth=null, db=null, currentUser=null;
+try { firebase.initializeApp(firebaseConfig); auth=firebase.auth(); db=firebase.database(); } catch(e){ console.warn(e); }
+
+const make = (q,a,w1,w2,w3)=>({q,a,opts:[a,w1,w2,w3]});
+const bank = {
+freefire:{
+easy:[
